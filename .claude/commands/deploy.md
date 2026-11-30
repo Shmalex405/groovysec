@@ -14,4 +14,5 @@ Steps:
    - `docs/demo/index.html`
    - `docs/privacy-policy/index.html`
    - `docs/terms-of-service/index.html`
+   - `docs/subprocessors/index.html`
 5. Report success or any missing files

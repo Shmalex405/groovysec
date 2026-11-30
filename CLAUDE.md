@@ -49,6 +49,7 @@ npm run check            # Run TypeScript compiler
 | `/skills` | Secure AI Skills product | `client/src/pages/skills.tsx` |
 | `/skills/success` | Post-purchase success | `client/src/pages/skills/success.tsx` |
 | `/privacy-policy` | Privacy Policy | `client/src/pages/privacy-policy.tsx` |
+| `/subprocessors` | Sub-processors | `client/src/pages/subprocessors.tsx` |
 | ~~`/download`~~ | Downloads — **unpublished 2026-09-17** | `client/src/pages/download.tsx` |
 
 ### Unpublished surfaces

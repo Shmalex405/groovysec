@@ -39,6 +39,7 @@ const footerLinks: Record<string, LinkItem[]> = {
     { label: "Trust & Security", href: "/security" },
     { label: "Privacy Policy", href: "/privacy-policy" },
     { label: "Terms of Service", href: "/terms-of-service" },
+    { label: "Sub-processors", href: "/subprocessors" },
   ],
 };
 
