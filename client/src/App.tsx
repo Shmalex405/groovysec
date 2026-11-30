@@ -25,6 +25,7 @@ import WhiteoutSecurityWhitepaper from "@/pages/whiteout-ai/security-whitepaper"
 import NotFound from "@/pages/not-found";
 import TermsOfService from "@/pages/terms-of-service";
 import PrivacyPolicy from "@/pages/privacy-policy";
+import Subprocessors from "@/pages/subprocessors";
 import Demo from "@/pages/demo";
 import Review from "@/pages/review";
 // TEMP: Downloads page unpublished 2026-09-17 — page file kept; re-enable import + route below to relist.
@@ -76,6 +77,7 @@ function Router() {
         <Route path="/terms-of-service" component={TermsOfService} />
         <Route path="/partners" component={Partners} />
         <Route path="/privacy-policy" component={PrivacyPolicy} />
+        <Route path="/subprocessors" component={Subprocessors} />
         <Route component={NotFound} />
       </Switch>
     </AnimatePresence>

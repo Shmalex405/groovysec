@@ -150,6 +150,11 @@ const ROUTES = [
     title: `Privacy Policy | ${SITE_NAME}`,
     description: "How Groovy Security collects, uses, and protects your personal data.",
   },
+  {
+    path: "/subprocessors",
+    title: `Sub-processors | ${SITE_NAME}`,
+    description: "The sub-processors Groovy Security uses to provide the Whiteout AI platform.",
+  },
 ];
 
 /**
