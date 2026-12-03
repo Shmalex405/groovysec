@@ -155,6 +155,12 @@ const ROUTES = [
     title: `Sub-processors | ${SITE_NAME}`,
     description: "The sub-processors Groovy Security uses to provide the Whiteout AI platform.",
   },
+  {
+    path: "/status",
+    title: `System Status | ${SITE_NAME}`,
+    description:
+      "Live status of Groovy Security's Whiteout AI services, with incidents and planned maintenance.",
+  },
 ];
 
 /**

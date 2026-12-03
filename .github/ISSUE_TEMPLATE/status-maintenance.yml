@@ -1,0 +1,71 @@
+name: "Status page: planned maintenance"
+description: "Groovy staff only. Announces planned maintenance or a change that may affect customers on groovysec.com/status."
+labels: ["status-maintenance"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Everything you write here is public**, on groovysec.com/status and on this issue. The page shows the title, the fields below and your comments, but only if you are the repository owner, a member or a collaborator.
+
+        **When**
+        - Post this at least **48 hours** before the start.
+        - Email the administrators of affected customers at the same time.
+        - An emergency change that can't wait 48 hours: post it and email as soon as practical.
+        - Changes to the plan, such as a new time or an extension, go in a comment on this issue; comments appear on the page as updates. If the time changes, edit the Start and End fields too.
+        - When the work is finished, close the issue as **completed**. To cancel it, add a comment saying so and close it as **not planned**; the page then shows it as cancelled.
+
+        **What not to write**
+        - No customer names, hostnames, email addresses or other details that identify a customer.
+        - No internal details, such as system or server names, model or instance names, costs, account IDs, or who on the team is doing the work.
+        - No claims about what a third party is doing.
+
+        Write the title for customers, for example "Scheduled maintenance for EU organizations". It is shown as written.
+  - type: input
+    id: start
+    attributes:
+      label: Start (UTC)
+      description: "In UTC, written exactly as YYYY-MM-DD HH:MM. The page converts it to each visitor's time zone."
+      placeholder: "2026-12-10 22:00"
+    validations:
+      required: true
+  - type: input
+    id: end
+    attributes:
+      label: End (UTC)
+      description: "In UTC, written exactly as YYYY-MM-DD HH:MM."
+      placeholder: "2026-12-10 23:00"
+    validations:
+      required: true
+  - type: dropdown
+    id: services
+    attributes:
+      label: Affected services
+      description: "These names must match SERVICE_NAMES in client/src/lib/status.ts."
+      multiple: true
+      options:
+        - Whiteout AI (United States)
+        - Whiteout AI (European Union)
+        - Admin app updates
+        - Website and documentation
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: "What will change and what customers will notice during the window. Markdown works; HTML and images are not shown."
+      placeholder: "Sign-in to the admin app may be unavailable for up to 10 minutes during this window. Policy checks continue as configured for when Whiteout is unavailable."
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before posting
+      description: "This checklist is not shown on the status page."
+      options:
+        - label: "The start is at least 48 hours from now, or this is an emergency change."
+          required: true
+        - label: "No customer names or internal details are in the title or details."
+          required: true
+        - label: "The administrators of affected customers are being emailed about this."
+          required: true
