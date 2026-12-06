@@ -1,0 +1,64 @@
+name: "Status page: incident"
+description: "Groovy staff only. Posts a confirmed incident to groovysec.com/status."
+labels: ["status-incident"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Everything you write here is public**, on groovysec.com/status and on this issue. The page shows the title, the fields below and your comments, but only if you are the repository owner, a member or a collaborator.
+
+        **When**
+        - Post this as soon as the incident is confirmed.
+        - Email the administrators of affected customers within **4 hours** of confirming it.
+        - Post an update at least **daily** until it is resolved. Each update is a comment on this issue, and comments appear on the page as timeline updates. Email the same administrators too.
+        - When it is resolved, add a final comment and close the issue as **completed**. It then moves to the page's 90-day history.
+        - If you posted this by mistake, close it as **not planned** and it disappears from the page.
+
+        **What not to write**
+        - No customer names, hostnames, email addresses or other details that identify a customer.
+        - No internal details, such as system or server names, model or instance names, costs, account IDs, or who on the team is working on it.
+        - No claims about what a third party is doing. Describe only what customers see and what we are doing.
+
+        Write the title for customers, for example "Delays in policy checks for EU organizations". It is shown as written.
+  - type: dropdown
+    id: services
+    attributes:
+      label: Affected services
+      description: "These names must match SERVICE_NAMES in client/src/lib/status.ts."
+      multiple: true
+      options:
+        - Whiteout AI (United States)
+        - Whiteout AI (European Union)
+        - Admin app updates
+        - Website and documentation
+    validations:
+      required: true
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Impact
+      description: "Major outage shows the services as Down; the others show them as Degraded."
+      options:
+        - Degraded performance
+        - Partial outage
+        - Major outage
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: "What customers are seeing, and what we are doing about it. Markdown works; HTML and images are not shown."
+      placeholder: "Some policy checks for organizations in the EU region are taking longer than usual. We are investigating and will post an update by 16:00 UTC."
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before posting
+      description: "This checklist is not shown on the status page."
+      options:
+        - label: "No customer names or internal details are in the title or details."
+          required: true
+        - label: "The administrators of affected customers will be emailed within 4 hours of confirmation, and at least daily until this is resolved."
+          required: true

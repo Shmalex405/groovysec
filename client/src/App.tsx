@@ -26,6 +26,7 @@ import NotFound from "@/pages/not-found";
 import TermsOfService from "@/pages/terms-of-service";
 import PrivacyPolicy from "@/pages/privacy-policy";
 import Subprocessors from "@/pages/subprocessors";
+import Status from "@/pages/status";
 import Demo from "@/pages/demo";
 import Review from "@/pages/review";
 // TEMP: Downloads page unpublished 2026-09-17 — page file kept; re-enable import + route below to relist.
@@ -78,6 +79,7 @@ function Router() {
         <Route path="/partners" component={Partners} />
         <Route path="/privacy-policy" component={PrivacyPolicy} />
         <Route path="/subprocessors" component={Subprocessors} />
+        <Route path="/status" component={Status} />
         <Route component={NotFound} />
       </Switch>
     </AnimatePresence>

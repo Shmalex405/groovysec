@@ -30,6 +30,7 @@ const footerLinks: Record<string, LinkItem[]> = {
     { label: "Talks", href: "/talks" },
     { label: "Blog", href: "/blog" },
     { label: "Security Whitepaper", href: "/whiteout-ai/security-whitepaper" },
+    { label: "System Status", href: "/status" },
   ],
   Company: [
     { label: "About", href: "/about" },

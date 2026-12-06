@@ -204,6 +204,7 @@ export const navigation: NavSection[] = [
     items: [
       { title: 'BYOK Encryption', href: '/admin-guides/security/byok' },
       { title: 'BYOK Terraform Module', href: '/admin-guides/security/byok-terraform-module' },
+      { title: 'Service Status and Notices', href: '/admin-guides/security/service-status' },
     ],
   },
   {
