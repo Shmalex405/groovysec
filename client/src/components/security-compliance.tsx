@@ -92,17 +92,21 @@ export function SecurityCompliance() {
 
                 <text x="130" y="210" fill="#0F1B2D" fontSize="13" fontWeight="700" textAnchor="middle">Whiteout-Hosted</text>
 
+                {/* True on every Groovy-hosted option: the Standard shared tier, the
+                    Plus shared tier and a Standard Groovy Security hosted deployment. */}
                 <g fill="#51617A" fontSize="8">
                   <circle cx="72" cy="232" r="1.5" fill="#1a5fb4" />
                   <text x="80" y="235">Fully managed by Whiteout</text>
                   <circle cx="72" cy="248" r="1.5" fill="#1a5fb4" />
-                  <text x="80" y="251">Per-org resource isolation</text>
+                  <text x="80" y="251">Shared tiers or own stack</text>
                   <circle cx="72" cy="264" r="1.5" fill="#1a5fb4" />
-                  <text x="80" y="267">Dedicated infrastructure</text>
+                  <text x="80" y="267">Own database and login</text>
                   <circle cx="72" cy="280" r="1.5" fill="#1a5fb4" />
-                  <text x="80" y="283">Managed encryption keys</text>
+                  <text x="80" y="283">Own storage and secrets</text>
                   <circle cx="72" cy="296" r="1.5" fill="#1a5fb4" />
-                  <text x="80" y="299">Optional BYOK</text>
+                  <text x="80" y="299">Own encryption key</text>
+                  <circle cx="72" cy="312" r="1.5" fill="#1a5fb4" />
+                  <text x="80" y="315">Optional BYOK (own stack)</text>
                 </g>
 
                 {/* Pulsing indicator */}
@@ -179,9 +183,11 @@ export function SecurityCompliance() {
                 <div className="text-[10px] tracking-[0.18em] font-semibold text-[#1A5FB4] mb-1.5">WHITEOUT-HOSTED</div>
                 <div className="text-sm font-bold text-[#0F1B2D] mb-1">The Classic SaaS Approach</div>
                 <p className="text-xs text-[#6E7B8C]">
-                  Sign up, set policies, done. Groovy carries the pager: dedicated,
-                  isolated infrastructure with managed keys, so your team gets
-                  governance without a single server to babysit.
+                  Sign up, set policies, done. Groovy carries the pager on the
+                  Standard shared tier, the Plus shared tier or a Standard Groovy
+                  Security hosted deployment, which runs one company on its own
+                  stack. On each, every company has its own database, login,
+                  storage, encryption key and secrets.
                 </p>
               </div>
               <div className="bg-white rounded-xl border border-[#2e7d32]/20 shadow-[0_1px_2px_rgba(15,27,45,0.05),0_12px_32px_rgba(15,27,45,0.07)] p-5 text-center">

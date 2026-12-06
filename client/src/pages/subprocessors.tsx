@@ -17,7 +17,7 @@ const SUBPROCESSORS: Subprocessor[] = [
     purpose: "Hosting, database, storage, keys, inference servers, logging",
     data: "All customer personal data in Groovy-hosted deployments",
     location:
-      "The hosting region chosen by the customer: United States or Sweden (EU). Backup copies stay in the same area: US data in a second US region, EU data in Ireland.",
+      "The hosting region chosen by the customer: United States or Sweden (EU). Backup copies stay in the same area: a second US region for US data, and Ireland (EU) for EU data.",
   },
   {
     name: "Resend, Inc.",
