@@ -17,7 +17,7 @@ const SUBPROCESSORS: Subprocessor[] = [
     purpose: "Hosting, database, storage, keys, inference servers, logging",
     data: "All customer personal data in Groovy-hosted deployments",
     location:
-      "The hosting region chosen by the customer: United States or Sweden (EU)",
+      "The hosting region chosen by the customer: United States or Sweden (EU). Backup copies stay in the same area: US data in a second US region, EU data in Ireland.",
   },
   {
     name: "Resend, Inc.",
@@ -46,7 +46,7 @@ export default function Subprocessors() {
       <div className="max-w-4xl mx-auto text-center mb-12 border-b border-[#0F1B2D]/10 pb-10">
         <h1 className="text-4xl font-bold text-[#0F1B2D]">Sub-processors</h1>
         <p className="text-[#51617A] text-sm mt-2">
-          Last updated 1 December 2026
+          Last updated 6 December 2026
         </p>
       </div>
 
