@@ -45,7 +45,7 @@ export default function Contact() {
     {
       icon: LifeBuoy,
       title: "Support",
-      description: "Product questions, installation help, or security concerns with any Groovy product.",
+      description: "Product questions and installation help, or raise a concern (conduct, ethics, fraud or security) about any Groovy product.",
       email: "support@groovysec.com",
       color: "emerald",
     },

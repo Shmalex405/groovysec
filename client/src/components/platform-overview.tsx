@@ -11,7 +11,7 @@ export function PlatformOverview() {
     {
       icon: Shield,
       title: "Policy-First Security",
-      description: "Every AI interaction is verified against your organization's policies before execution. Complete data isolation ensures sensitive information never leaves your environment.",
+      description: "Every AI interaction is verified against your organization's policies before execution. Each company's data is kept separate from every other company's, and with a Client hosted deployment it stays in your own cloud account.",
       benefits: [
         "Tailored policy enforcement",
         "Real-time compliance monitoring",

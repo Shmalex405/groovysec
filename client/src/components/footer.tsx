@@ -129,9 +129,20 @@ export function Footer() {
 
             {/* Bottom bar */}
             <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-            <p className="text-xs text-[#6E7B8C]">
-              &copy; 2026 Groovy Security. All rights reserved.
-            </p>
+            <div className="space-y-1 text-center sm:text-left">
+              <p className="text-xs text-[#6E7B8C]">
+                &copy; 2026 Groovy Security. All rights reserved.
+              </p>
+              <p className="text-xs text-[#6E7B8C]">
+                Raise a concern (conduct, ethics, fraud or security):{" "}
+                <a
+                  href="mailto:support@groovysec.com"
+                  className="text-[#51617A] underline hover:text-[#1A5FB4] transition-colors duration-300"
+                >
+                  support@groovysec.com
+                </a>
+              </p>
+            </div>
             <div className="flex items-center gap-4">
 <a
                 href="https://bsky.app/profile/groovysecurity.bsky.social"

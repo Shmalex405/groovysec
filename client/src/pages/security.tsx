@@ -27,7 +27,7 @@ import { usePageMeta } from "@/lib/use-page-meta";
 export default function Security() {
   usePageMeta(
     "Trust & Security",
-    "How Groovy Security secures its own products: SOC 2 in progress, encryption in transit and at rest, isolated per-customer deployments, audit logging, and a 48-hour critical patch commitment."
+    "How Groovy Security secures its own products: SOC 2 in progress, encryption in transit and at rest, each company's data kept separate on every deployment tier, audit logging, and a 48-hour critical patch commitment."
   );
 
   const pillars = [
@@ -53,10 +53,12 @@ export default function Security() {
     },
     {
       icon: Server,
-      title: "Isolated Deployments",
+      title: "Isolated Customer Data",
       items: [
-        "Per-organization isolated infrastructure stacks",
-        "Self-hosted option runs in your own cloud account",
+        "On every tier, each company has its own database, database login, storage, encryption key and secrets",
+        "No company can see another company's data, including on the Standard shared tier and Plus shared tier",
+        "A Standard Groovy Security hosted deployment runs one company on its own stack",
+        "A Client hosted deployment runs in your own cloud account",
         "Private networking for inference workloads",
       ],
     },
@@ -83,7 +85,8 @@ export default function Security() {
       icon: Mail,
       title: "Report a Concern",
       items: [
-        "Security reports: security@groovysec.com",
+        "Raise a concern (conduct, ethics, fraud or security): support@groovysec.com",
+        "Security vulnerability reports: security@groovysec.com",
         "Acknowledgement target: 2 business days",
         "Good-faith research will never be penalized",
         "Encrypted channels available on request",
