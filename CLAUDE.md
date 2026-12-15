@@ -37,8 +37,13 @@ npm run check            # Run TypeScript compiler
 ### Route Structure
 | Route | Page | File |
 |-------|------|------|
-| `/` | Company landing | `client/src/pages/company-home.tsx` |
-| `/whiteout-ai` | Whiteout AI product | `client/src/pages/whiteout-ai.tsx` |
+| `/` and `/whiteout-ai` | Whiteout AI home (enablement story, splash intro) | `client/src/pages/whiteout-ai.tsx` |
+| `/platform` | How it works (visibility, no-proxy architecture, engine, footprint, deploy) | `client/src/pages/platform.tsx` |
+| `/platform/agents` | Agents & connectors (approvals on desktop, phone, console; MCP connector) | `client/src/pages/platform-agents.tsx` |
+| `/live-evidence` | Live Evidence (checkpoint, clickable explorer, receipts, frameworks) | `client/src/pages/live-evidence.tsx` |
+| `/tour` | Product tour: looping product sequences (`?only=<id>`, `?step=N`) | `client/src/pages/tour.tsx` |
+| `/pricing` | Pricing: starting points only, the same product at every size, deployment options (figures from the Plans & Deployment Options one-pager) | `client/src/pages/pricing.tsx` |
+| `/maestro`, `/maestro/install` | Maestro: free, open-core pentesting (relisted 2026-12-15) | `client/src/pages/maestro.tsx`, `client/src/pages/maestro/install.tsx` |
 | ~~`/maestro`~~ | Maestro product — **unpublished 2026-09-02** | `client/src/pages/maestro.tsx` |
 | `/about` | About / Founders | `client/src/pages/about.tsx` |
 | `/demo` | Request Demo form | `client/src/pages/demo.tsx` |
@@ -86,6 +91,15 @@ the `.md` extension.
 - Storage layer: `server/storage.ts` implements `IStorage` interface with Drizzle ORM
 - Database: Neon PostgreSQL with `@neondatabase/serverless` driver
 - Drizzle schema defined in `shared/schema.ts`
+
+### Product visuals (`client/src/components/product/`)
+Code-drawn recreations of the real Whiteout AI app, built from the app repo (`~/ai-governance-platform`: frontend-mui, browser extension, Desktop Guard, backend approval pages). Keep labels, colors and copy in step with the app; never state numbers that contradict `docs/feature-overview/FEATURES.md` there.
+- `kit.tsx`: `ScaledFrame` (renders at a fixed design size and scales), `DesktopWindow` / `BrowserWindow`, `useSequence` (loops while in view; `?step=N` freezes), `ChapterRail`, `Pointer` + `useAnchor`
+- `live-evidence/`: scoped port of the app's Live Evidence CSS (`.le-root`), its parts, the checkpoint sequence and the clickable explorer
+- `admin/`: the admin console shell and tokens, Prompt Review, live Dashboard, and the agents / footprint / connector sequences
+- `surfaces/`: the logo scan indicator, block cards, the redaction sequence (browser extension and Desktop Guard variants), the approval scenes (Desktop Guard card + Touch ID, Slack DM, phone decision page; the approver is always someone other than the person whose agent asked), and `SurfaceTabs` for switching a showcase between surfaces
+- Copy rules: never disclose the compliance model's identity, size or parameters (the benchmark report keeps them confidential); describe other vendors' network controls fairly, without overclaiming
+- Section blocks for these pages live in `client/src/components/site/` (`PageHero` keeps the orbital spinner on every page; `Stage` is the sky panel product visuals sit on)
 
 ### Frontend
 - React 18 with Wouter for routing

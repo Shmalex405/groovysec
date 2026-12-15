@@ -2,24 +2,12 @@ import { Link } from "wouter";
 import { Navigation } from "@/components/navigation";
 import { StickyJumpNav } from "@/components/sticky-jump-nav";
 import { HeroSection } from "@/components/hero-section";
-import { ArchitectureFlow } from "@/components/architecture-flow";
-import { PlatformIntegrations } from "@/components/platform-integrations";
-import { SecurityCompliance } from "@/components/security-compliance";
-import { ComplianceFrameworks } from "@/components/compliance-frameworks";
 import { Footer } from "@/components/footer";
-import {
-  FullLlmEngine,
-  EnterpriseIdentity,
-} from "@/components/whiteout-differentiators";
-import {
-  HumanVisibilityAuditTrail,
-  AgentsAreUsersProof,
-  AiFootprintDiscovery,
-  InfrastructureGovernance,
-  AiConnectorGrantGovernance,
-  GrcEvidenceNew,
-} from "@/components/whiteout-platform-capabilities";
-import { PromptInterceptionDemo } from "@/components/prompt-interception-demo";
+import { EnablementCompare, FeatureSplit, ProofStrip, SectionHeader, Showcase } from "@/components/site/sections";
+import { FlowShowcase } from "@/components/product/surfaces/surface-tabs";
+import { ApprovalsShowcase } from "@/components/product/surfaces/approvals-showcase";
+import { LiveEvidenceCheckpointSequence } from "@/components/product/live-evidence/checkpoint-sequence";
+import { DashboardLive } from "@/components/product/admin/dashboard-live";
 import { GlassCard } from "@/components/ui/glass-card";
 import { GradientButton } from "@/components/ui/gradient-button";
 import { AuroraBackground } from "@/components/ui/aurora-background";
@@ -36,15 +24,23 @@ import { usePageMeta } from "@/lib/use-page-meta";
 import { useState } from "react";
 
 const JUMP_ITEMS = [
-  { id: "visibility", label: "Visibility" },
-  { id: "how-it-works", label: "How It Works" },
-  { id: "compliance", label: "Compliance" },
-  { id: "deploy", label: "Deploy" },
+  { id: "enablement", label: "Why Whiteout" },
+  { id: "in-the-flow", label: "In the Flow" },
+  { id: "agents", label: "Agents" },
+  { id: "evidence", label: "Live Evidence" },
+  { id: "platform", label: "Platform" },
+];
+
+const PILLARS = [
+  { href: "/platform", kicker: "How it works", title: "Inside every AI tool", body: "Every prompt, file and verdict, shadow AI, infrastructure and the engine. One policy, one verdict, one audit trail." },
+  { href: "/platform/agents", kicker: "Agents & connectors", title: "Agents that can act, safely", body: "Hold the purchase, the production change or the external send for a person. Connect assistants to company data with per-user permissions." },
+  { href: "/live-evidence", kicker: "Live Evidence", title: "Proof that keeps itself current", body: "15 frameworks, from the EU AI Act to ISO/IEC 42001, mapped to evidence the platform already records. Receipts, not spreadsheets." },
+  { href: "/tour", kicker: "Product tour", title: "Short sequences, real screens", body: "Redaction in ChatGPT, approvals on your desktop and phone, Live Evidence, shadow AI and the governed connector." },
 ];
 
 export default function WhiteoutAI() {
   usePageMeta(
-    "Whiteout AI: Enterprise AI Governance",
+    "Whiteout AI: The AI Enablement Platform",
     "Govern AI use across browser, desktop, IDE, infrastructure, and cloud. A full LLM compliance engine that runs locally, with 54 policies across 8 domains, 96.8% corrected accuracy on a 100,000-prompt public benchmark, and a 99.9% pass rate on everyday prompts."
   );
 
@@ -69,41 +65,95 @@ export default function WhiteoutAI() {
         <Navigation />
         <StickyJumpNav items={JUMP_ITEMS} />
         <HeroSection />
-        <div id="visibility" className="scroll-mt-28">
-          <HumanVisibilityAuditTrail />
-        </div>
-        <AgentsAreUsersProof />
-        <AiFootprintDiscovery />
-        <AiConnectorGrantGovernance />
-        <InfrastructureGovernance />
-        <div id="how-it-works" className="scroll-mt-28">
-          <ArchitectureFlow />
+        <ProofStrip
+          items={[
+            { value: "0", label: "Proxies or rerouted traffic" },
+            { value: "7", label: "Surfaces, one policy" },
+            { value: "99.9%", label: "Everyday prompts pass" },
+            { value: "40+", label: "AI assistants governed" },
+          ]}
+        />
+
+        <div id="enablement" className="scroll-mt-28">
+          <EnablementCompare />
         </div>
 
-        {/* Live enforcement demo: the How-It-Works pipeline above, running
-            (text-center matches the alignment context the demo was designed in) */}
-        <section className="pb-24">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <Showcase
+          id="in-the-flow"
+          eyebrow="In the flow of work"
+          title="A blocked prompt becomes a safe one, right where it was typed"
+          lead="This is the browser extension, Desktop Guard and the admin console as they ship. Everyday prompts go straight through. Risky ones get a redacted version on the spot, so the work carries on, and every prompt is on record."
+          link={{ href: "/tour", label: "See every sequence in the product tour" }}
+        >
+          <FlowShowcase />
+        </Showcase>
+
+        <Showcase
+          id="agents"
+          eyebrow="Agents, supervised"
+          title="Let agents do real work. Keep a person on the actions that matter"
+          lead="Claude Code, Codex and connected assistants keep working while Whiteout checks every action. A purchase, a production change or a message outside the company waits for the right approver, not the person whose agent asked: on their phone, on their computer mid-task, or in the console. Approve it, and it runs once, exactly as requested."
+          link={{ href: "/platform/agents", label: "Agents and connectors" }}
+        >
+          <ApprovalsShowcase />
+        </Showcase>
+
+        <div id="evidence" className="scroll-mt-28">
+          <FeatureSplit
+            eyebrow="Live Evidence"
+            title="From AI use to audit proof, without the spreadsheet"
+            body="Live Evidence turns what Whiteout already records into plain-language proof for the frameworks you're audited against. The AI Compliance Checkpoint says whether anything needs you today. Receipts show the live numbers behind every step."
+            points={[
+              "EU AI Act, GDPR, ISO/IEC 42001, NIST AI RMF, DORA, SOC 2 and 9 more",
+              "Every number traces to a live source, with an as-of time. Nothing is estimated",
+              "Share a one-page summary, answer questionnaires, push to Vanta or Drata",
+            ]}
+            link={{ href: "/live-evidence", label: "Explore Live Evidence" }}
+            visual={<LiveEvidenceCheckpointSequence />}
+          />
+        </div>
+
+        <Showcase
+          id="platform"
+          eyebrow="One console"
+          title="Every surface, one record"
+          lead="Usage, outcomes and coverage across every AI tool your people use, live. The same record feeds your SIEM, your reports and Live Evidence."
+        >
+          <DashboardLive />
+        </Showcase>
+
+        {/* Where to go next */}
+        <section className="py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <SectionHeader eyebrow="The platform" title="Go deeper" />
+            <StaggerChildren className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {PILLARS.map((p) => (
+                <StaggerItem key={p.href}>
+                  <Link href={p.href} className="card-surface group block h-full rounded-xl p-6 hover:border-[#1A5FB4]/40 transition-colors">
+                    <p className="microlabel-muted mb-3">{p.kicker}</p>
+                    <h3 className="text-lg font-semibold text-[#0F1B2D] mb-2">{p.title}</h3>
+                    <p className="text-sm text-[#51617A] leading-relaxed mb-5">{p.body}</p>
+                    <span className="inline-flex items-center text-sm font-semibold text-[#1A5FB4]">
+                      Learn more <ArrowRight className="w-3.5 h-3.5 ml-1 transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </Link>
+                </StaggerItem>
+              ))}
+            </StaggerChildren>
             <ScrollReveal>
-              <PromptInterceptionDemo />
-              <p className="mt-5 text-sm text-[#6E7B8C] max-w-xl mx-auto">
-                The architecture above, running live. Every prompt intercepted,
-                evaluated against 54 policies, and enforced in real time.
-              </p>
+              <Link href="/pricing" className="card-surface group mt-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-8 rounded-xl px-6 py-5 hover:border-[#1A5FB4]/40 transition-colors">
+                <p className="microlabel-muted">Pricing</p>
+                <p className="text-[#0F1B2D] text-lg">
+                  <span className="font-semibold">From $20 per user.</span>{" "}
+                  <span className="text-[#51617A]">Over 200 people? A deployment of your own starts at $30K a year.</span>
+                </p>
+                <span className="sm:ml-auto inline-flex items-center text-sm font-semibold text-[#1A5FB4]">
+                  See pricing <ArrowRight className="w-3.5 h-3.5 ml-1 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </Link>
             </ScrollReveal>
           </div>
         </section>
-
-        <FullLlmEngine />
-        <div id="compliance" className="scroll-mt-28">
-          <ComplianceFrameworks />
-        </div>
-        <GrcEvidenceNew />
-        <div id="deploy" className="scroll-mt-28">
-          <SecurityCompliance />
-        </div>
-        <PlatformIntegrations />
-        <EnterpriseIdentity />
 
         {/* Learn More Links */}
         <section className="py-24">

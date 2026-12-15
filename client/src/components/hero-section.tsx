@@ -1,8 +1,7 @@
 import { Link } from "wouter";
 import { GradientButton } from "@/components/ui/gradient-button";
-import { GradientText } from "@/components/ui/gradient-text";
 import RadialOrbitalTimeline, { type TimelineItem } from "@/components/ui/radial-orbital-timeline";
-import { Shield, Calendar, Globe, Monitor, Code, Cloud, Smartphone } from "lucide-react";
+import { Calendar, Globe, Monitor, Code, Cloud, Smartphone, PlayCircle } from "lucide-react";
 import {
   HeroTextReveal,
   HeroLine,
@@ -14,51 +13,51 @@ const interceptorData: TimelineItem[] = [
     id: 1,
     icon: Globe,
     title: "Browser",
-    content: "Intercept prompts and file uploads across 23+ AI platforms before they leave the browser.",
+    content: "Prompts, pastes, uploads and connector grants checked inside 40+ AI web apps, and inside Copilot and Gemini in Office and Workspace.",
     category: "ENDPOINT",
     relatedIds: [2, 3],
     status: "completed",
     energy: 95,
-    tags: ["Chrome", "Firefox", "Edge", "Safari"],
+    tags: ["Chrome", "Edge", "Firefox", "Safari"],
   },
   {
     id: 2,
     icon: Monitor,
     title: "Desktop",
-    content: "Native keyboard and file-drop interception for desktop AI applications.",
+    content: "Native ChatGPT, Claude, Copilot, Codex and Perplexity apps: Enter, Send, paste and file drops checked before anything leaves.",
     category: "ENDPOINT",
     relatedIds: [1, 3],
     status: "completed",
     energy: 90,
-    tags: ["macOS", "Windows", "Linux"],
+    tags: ["macOS", "Windows"],
   },
   {
     id: 3,
     icon: Code,
-    title: "IDE",
-    content: "Multi-IDE orchestration monitoring Claude Code, GitHub Copilot, and Cursor.",
+    title: "IDE & Agents",
+    content: "Claude Code, Codex, Copilot, Cursor and Antigravity, with defender hooks that stop prompt injection and hold risky agent actions for a person.",
     category: "DEV TOOLS",
     relatedIds: [1, 4],
     status: "completed",
     energy: 85,
-    tags: ["VS Code", "Cursor", "Windsurf"],
+    tags: ["VS Code", "JetBrains", "Cursor"],
   },
   {
     id: 4,
     icon: Cloud,
-    title: "Cloud & Internal",
-    content: "Secure internal AI with dual LLM architecture and MCP tool access control.",
+    title: "Servers & Apps",
+    content: "Infrastructure agent, SDKs, LLM gateways and your own AI apps, plus a governed MCP connector to 23 business systems. No proxy in the path.",
     category: "CLOUD",
     relatedIds: [3, 5],
     status: "completed",
     energy: 88,
-    tags: ["Electron", "MCP", "API"],
+    tags: ["MCP", "SDK", "Bedrock"],
   },
   {
     id: 5,
     icon: Smartphone,
     title: "Mobile",
-    content: "Mobile-first AI governance with multi-tier approval and on-device LLM inference.",
+    content: "Managed iOS and Android: AI app discovery, app policy pushed through MDM, and an audit trail.",
     category: "MOBILE",
     relatedIds: [1, 4],
     status: "in-progress",
@@ -79,18 +78,18 @@ export function HeroSection() {
                   <span className="font-semibold text-[#0F1B2D]">Whiteout AI</span>
                   <span className="w-px h-3.5 bg-[#1A5FB4]/30" />
                   <span className="text-[#1A5FB4] text-xs font-semibold uppercase tracking-[0.18em]">
-                    AI Interaction Inspection
+                    AI Enablement Platform
                   </span>
                 </div>
               </HeroLine>
 
               <HeroLine>
                 <h1 className="text-5xl lg:text-6xl font-bold text-[#0F1B2D] mb-6 leading-tight tracking-tight">
-                  AI Is Already in
-                  <span className="block">Your Organization.</span>
+                  Say Yes to AI.
+                  <span className="block">Any Tool. Any Team.</span>
                   <span className="block">
                     <span className="text-[#1A5FB4]">
-                      Now Secure It.
+                      Safely Governed.
                     </span>
                   </span>
                 </h1>
@@ -98,7 +97,7 @@ export function HeroSection() {
 
               <HeroLine>
                 <p className="text-lg text-[#51617A] mb-8 leading-relaxed max-w-lg">
-                  Your employees are already using ChatGPT, Copilot, and Claude Code. Whiteout AI gives you a complete inventory of every AI tool in use, from endpoints to cloud workloads to OAuth grants, scanning every prompt, enforcing your policies, and preventing sensitive data from ever leaving your organization.
+                  Whiteout AI lets your organization adopt ChatGPT, Copilot, Claude Code and the agents that come next, with the guardrails built in. Every prompt, file and agent action is checked inside the tool itself, before it leaves. No proxy, no rerouted traffic, no blanket bans.
                 </p>
               </HeroLine>
             </HeroTextReveal>
@@ -108,7 +107,13 @@ export function HeroSection() {
                 <Link href="/demo">
                   <GradientButton variant="blue">
                     <Calendar className="w-4 h-4 mr-2" />
-                    Schedule Consultation
+                    Book a Demo
+                  </GradientButton>
+                </Link>
+                <Link href="/tour">
+                  <GradientButton variant="white">
+                    <PlayCircle className="w-4 h-4 mr-2" />
+                    See the Product Tour
                   </GradientButton>
                 </Link>
               </div>

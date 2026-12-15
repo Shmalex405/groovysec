@@ -16,9 +16,9 @@ function ScrollToTop() {
 import WhiteoutAI from "@/pages/whiteout-ai";
 import SolutionPage from "@/pages/solutions/solution-page";
 import About from "@/pages/about";
-// TEMP: Maestro unpublished 2026-09-02 — page files kept; re-enable imports + routes below to relist.
-// import Maestro from "@/pages/maestro";
-// import MaestroInstall from "@/pages/maestro/install";
+// Maestro relisted 2026-12-15 (unpublished 2026-09-02), as the free open-core pentest tool.
+import Maestro from "@/pages/maestro";
+import MaestroInstall from "@/pages/maestro/install";
 import WhiteoutGovernment from "@/pages/whiteout-ai/government";
 import WhiteoutAcademicIntegrity from "@/pages/whiteout-ai/academic-integrity";
 import WhiteoutSecurityWhitepaper from "@/pages/whiteout-ai/security-whitepaper";
@@ -41,6 +41,11 @@ import Talks from "@/pages/talks";
 import Security from "@/pages/security";
 import Blog from "@/pages/blog";
 import BlogPost from "@/pages/blog/post";
+import Platform from "@/pages/platform";
+import PlatformAgents from "@/pages/platform-agents";
+import LiveEvidencePage from "@/pages/live-evidence";
+import Tour from "@/pages/tour";
+import Pricing from "@/pages/pricing";
 
 function Router() {
   return (
@@ -54,8 +59,12 @@ function Router() {
         {/* TEMP: Downloads page unpublished 2026-09-17 — re-enable to relist. */}
         {/* <Route path="/download" component={Download} /> */}
         <Route path="/whiteout-ai" component={WhiteoutAI} />
-        {/* TEMP: Maestro unpublished 2026-09-02 — re-enable to relist. */}
-        {/* <Route path="/maestro" component={Maestro} /> */}
+        <Route path="/platform" component={Platform} />
+        <Route path="/platform/agents" component={PlatformAgents} />
+        <Route path="/live-evidence" component={LiveEvidencePage} />
+        <Route path="/tour" component={Tour} />
+        <Route path="/pricing" component={Pricing} />
+        <Route path="/maestro" component={Maestro} />
         {/* TEMP: Skills page unpublished 2026-07-16 — re-enable to relist. */}
         {/* <Route path="/skills" component={Skills} /> */}
         {/* <Route path="/skills/success" component={SkillsSuccess} /> */}
@@ -71,7 +80,7 @@ function Router() {
           {(params) => <BlogPost slug={params.slug} />}
         </Route>
         <Route path="/security" component={Security} />
-        {/* <Route path="/maestro/install" component={MaestroInstall} /> */}
+        <Route path="/maestro/install" component={MaestroInstall} />
         <Route path="/whiteout-ai/government" component={WhiteoutGovernment} />
         <Route path="/whiteout-ai/academic-integrity" component={WhiteoutAcademicIntegrity} />
         <Route path="/whiteout-ai/security-whitepaper" component={WhiteoutSecurityWhitepaper} />

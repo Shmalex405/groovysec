@@ -6,7 +6,8 @@ import { AuroraBackground } from "@/components/ui/aurora-background";
 import { ComplianceFrameworks } from "@/components/compliance-frameworks";
 import { PlatformIntegrations } from "@/components/platform-integrations";
 import { EnforcementSurfaces } from "@/components/whiteout-differentiators";
-import { PromptInterceptionDemo } from "@/components/prompt-interception-demo";
+import { RedactionSequence } from "@/components/product/surfaces/redaction-sequence";
+import { Stage } from "@/components/site/sections";
 import {
   PageTransition,
   HeroTextReveal,
@@ -105,12 +106,14 @@ function SolutionContent({
 
         {/* Live interception demo */}
         <section className="pb-12">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <ScrollReveal>
-              <PromptInterceptionDemo />
-              <p className="mt-5 text-sm text-[#6E7B8C] max-w-xl mx-auto">
-                Every prompt intercepted, evaluated against 54 policies, and
-                enforced in real time, before sensitive data ever leaves your network.
+              <Stage>
+                <RedactionSequence />
+              </Stage>
+              <p className="mt-6 text-sm text-[#6E7B8C] max-w-2xl mx-auto text-center">
+                The browser extension and admin console as they ship: the prompt is checked in the page,
+                a redacted version is offered on the spot, and exactly what was sent is recorded.
               </p>
             </ScrollReveal>
           </div>

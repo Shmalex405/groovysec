@@ -47,6 +47,33 @@ const hoverText: Record<NonNullable<NavLink["hover"]>, string> = {
 
 const MENUS: NavMenu[] = [
   {
+    key: "whiteout",
+    label: "Whiteout AI",
+    variant: "columns",
+    width: "w-[44rem]",
+    columns: [
+      {
+        heading: "Platform",
+        links: [
+          { label: "Overview", href: "/", description: "AI enablement, governed where work happens" },
+          { label: "How it works", href: "/platform", description: "Inside every AI tool. No proxy" },
+          { label: "Agents & connectors", href: "/platform/agents", description: "Supervised agents, governed company data" },
+          { label: "Live Evidence", href: "/live-evidence", description: "Compliance proof that keeps itself current", badge: "NEW" },
+          { label: "Product tour", href: "/tour", description: "Short sequences from the real product" },
+        ],
+      },
+      {
+        heading: "By use case",
+        links: [
+          { label: "Government & Public Sector", href: "/whiteout-ai/government", description: "AI governance for the public sector" },
+          { label: "Academic Integrity", href: "/whiteout-ai/academic-integrity", description: "AI as a legitimate learning resource" },
+          { label: "Data Loss Prevention", href: "/solutions/data-loss-prevention", description: "Block sensitive data before it leaks" },
+          { label: "Regulated Industries & Compliance", href: "/solutions/compliance", description: "HIPAA, GDPR, FERPA, SOX, PCI-DSS" },
+        ],
+      },
+    ],
+  },
+  {
     key: "products",
     label: "Products",
     variant: "products",
@@ -56,20 +83,19 @@ const MENUS: NavMenu[] = [
         links: [
           {
             label: "Whiteout AI",
-            href: "/",
-            description: "AI Interaction Inspection",
+            href: "/whiteout-ai",
+            description: "The AI enablement platform",
             mark: true,
             hover: "blue",
           },
-          // TEMP: Maestro unpublished 2026-09-02 — restore to relist in Products menu.
-          // {
-          //   label: "Maestro",
-          //   href: "/maestro",
-          //   description: "AI-Driven Penetration Testing",
-          //   mark: true,
-          //   imageClass: "grayscale",
-          //   hover: "orange",
-          // },
+          {
+            label: "Maestro",
+            href: "/maestro",
+            description: "Free, open-core penetration testing",
+            mark: true,
+            imageClass: "grayscale",
+            hover: "orange",
+          },
           // TEMP: Skills page unpublished 2026-07-16 — restore to relist in Products menu.
           // {
           //   label: "Secure AI Skills",
@@ -81,63 +107,6 @@ const MENUS: NavMenu[] = [
           // },
         ],
       },
-    ],
-  },
-  {
-    key: "solutions",
-    label: "Solutions",
-    variant: "columns",
-    width: "w-[22rem]",
-    columns: [
-      {
-        heading: "By Use Case · Whiteout AI",
-        links: [
-          {
-            label: "Government & Public Sector",
-            href: "/whiteout-ai/government",
-            description: "AI governance for the public sector",
-          },
-          {
-            label: "Academic Integrity",
-            href: "/whiteout-ai/academic-integrity",
-            description: "AI as a legitimate learning resource",
-          },
-          {
-            label: "Data Loss Prevention",
-            href: "/solutions/data-loss-prevention",
-            description: "Block sensitive data before it leaks",
-          },
-          {
-            label: "Regulated Industries & Compliance",
-            href: "/solutions/compliance",
-            description: "HIPAA, GDPR, FERPA, SOX, PCI-DSS",
-          },
-        ],
-      },
-      // TEMP: Maestro unpublished 2026-09-02 — restore this column (and widen the
-      // menu back to w-[44rem]) to relist. The Skills links inside it are held by
-      // their own 2026-07-16 unpublish.
-      // {
-      //   heading: "Offense & Validation · Maestro",
-      //   links: [
-      //     {
-      //       label: "AI Penetration Testing",
-      //       href: "/maestro",
-      //       description: "Validate every finding by real exploitation",
-      //     },
-      //     {
-      //       label: "ASPM Findings Triage",
-      //       href: "/maestro",
-      //       description: "Confirm findings from your existing tools",
-      //     },
-      //     // TEMP: Skills page unpublished 2026-07-16 — restore to relist in Solutions menu.
-      //     // {
-      //     //   label: "Secure AI Skills",
-      //     //   href: "/skills",
-      //     //   description: "111 enterprise-grade security skills",
-      //     // },
-      //   ],
-      // },
     ],
   },
   {
@@ -345,8 +314,13 @@ export function Navigation() {
                                     href={link.href}
                                     className="block px-3 py-2 rounded-md hover:bg-[#0F1B2D]/[0.04] transition-colors group/item"
                                   >
-                                    <span className="block font-medium text-[#0F1B2D] text-sm group-hover/item:text-[#1A5FB4] transition-colors">
+                                    <span className="flex items-center gap-2 font-medium text-[#0F1B2D] text-sm group-hover/item:text-[#1A5FB4] transition-colors">
                                       {link.label}
+                                      {link.badge && (
+                                        <span className="px-1.5 py-0.5 text-[9px] font-mono font-bold bg-[#2E7D32]/10 text-[#2E7D32] border border-[#2E7D32]/25 rounded">
+                                          {link.badge}
+                                        </span>
+                                      )}
                                     </span>
                                     {link.description && (
                                       <span className="block text-xs text-[#51617A] mt-0.5">
@@ -366,6 +340,17 @@ export function Navigation() {
                 </AnimatePresence>
               </div>
             ))}
+
+            <Link
+              href="/pricing"
+              className={`px-4 py-2 rounded-md transition-all duration-300 text-sm font-medium ${
+                location === "/pricing"
+                  ? "text-[#0F1B2D] bg-[#0F1B2D]/[0.05]"
+                  : "text-[#51617A] hover:text-[#0F1B2D] hover:bg-[#0F1B2D]/[0.04]"
+              }`}
+            >
+              Pricing
+            </Link>
 
             <div className="w-px h-6 bg-[#0F1B2D]/10 mx-2" />
 
@@ -458,6 +443,14 @@ export function Navigation() {
                       </AnimatePresence>
                     </div>
                   ))}
+
+                  <Link
+                    href="/pricing"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="flex items-center w-full px-3 py-2.5 text-[#51617A] hover:text-[#0F1B2D] hover:bg-[#0F1B2D]/[0.04] rounded-md transition-colors text-sm font-medium"
+                  >
+                    Pricing
+                  </Link>
 
                   <div className="pt-3 border-t border-[#0F1B2D]/10">
                     <Link href={navCta.href} onClick={() => setIsMenuOpen(false)}>
