@@ -265,6 +265,22 @@ html {
   transform-origin: center;
 }
 
+/* ── Product sequences (components/product) ───────────────────────────── */
+@keyframes chapter-fill { from { width: 0%; } to { width: 100%; } }
+@keyframes stamp-slam {
+  0% { opacity: 0; transform: rotate(-12deg) scale(1.9); }
+  60% { opacity: 1; transform: rotate(-12deg) scale(.92); }
+  100% { opacity: 1; transform: rotate(-12deg) scale(1); }
+}
+/* Whiteout logo scan indicator (browser-extension/content_script.js) */
+@keyframes wo-spin { to { transform: rotate(360deg); } }
+@keyframes wo-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .62; } }
+@keyframes wo-time { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
+@keyframes wo-snap { 0% { transform: scale(1); } 28% { transform: scale(.84); } 62% { transform: scale(1.09); } 100% { transform: scale(1); } }
+@keyframes wo-ripple { from { opacity: .6; transform: scale(1); } to { opacity: 0; transform: scale(1.95); } }
+@keyframes wo-caret { 50% { opacity: 0; } }
+@keyframes flow-dot { from { transform: translateX(-16px); } to { transform: translateX(48px); } }
+
 /* Respect users who opt out of motion */
 @media (prefers-reduced-motion: reduce) {
   html {

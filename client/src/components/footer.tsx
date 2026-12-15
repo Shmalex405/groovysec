@@ -9,10 +9,17 @@ type LinkItem = {
 };
 
 const footerLinks: Record<string, LinkItem[]> = {
+  "Whiteout AI": [
+    { label: "Overview", href: "/" },
+    { label: "How it works", href: "/platform" },
+    { label: "Agents & connectors", href: "/platform/agents" },
+    { label: "Live Evidence", href: "/live-evidence" },
+    { label: "Product tour", href: "/tour" },
+    { label: "Pricing", href: "/pricing" },
+  ],
   Products: [
     { label: "Whiteout AI", href: "/" },
-    // TEMP: Maestro unpublished 2026-09-02 — restore to relist in footer.
-    // { label: "Maestro", href: "/maestro" },
+    { label: "Maestro", href: "/maestro" },
     // TEMP: Skills page unpublished 2026-07-16 — restore to relist in footer.
     // { label: "Secure AI Skills", href: "/skills" },
     // TEMP: Downloads page unpublished 2026-09-17 — restore to relist in footer.
@@ -51,7 +58,7 @@ export function Footer() {
 
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-8 gap-y-10">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-8 gap-y-10">
             <div className="col-span-2 md:col-span-3 lg:col-span-1 space-y-4">
               <GroovyLogo />
               <p className="text-[#51617A] text-sm leading-relaxed mt-4">

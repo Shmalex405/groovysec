@@ -20,7 +20,7 @@ import { execSync } from "node:child_process";
 // Route meta duplicates each page's usePageMeta copy, so the Maestro counts live
 // in two places by construction. Reading the generated facts means at least the
 // numbers cannot disagree — they were 21/213/232 here while the page said 24.
-// import MAESTRO from "../client/src/lib/maestro-release.json" with { type: "json" };
+import MAESTRO from "../client/src/lib/maestro-release.json" with { type: "json" };
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -39,13 +39,43 @@ const ROUTES = [
     path: "/",
     title: DEFAULT_TITLE,
     description:
-      "Groovy Security builds Whiteout AI (enterprise AI governance) and Secure AI Skills. Govern AI usage, prove compliance, and validate your defenses.",
+      "Groovy Security builds Whiteout AI, the AI enablement platform, and Maestro, free open-core penetration testing. Adopt the AI tools your teams want, prove compliance, and find vulnerabilities before attackers do.",
   },
   {
     path: "/whiteout-ai",
-    title: `Whiteout AI — Enterprise AI Governance | ${SITE_NAME}`,
+    title: `Whiteout AI — The AI Enablement Platform | ${SITE_NAME}`,
     description:
-      "Govern AI use across browser, desktop, IDE, infrastructure, and cloud. A full LLM compliance engine that runs locally, with 54 policies across 8 domains, 96.8% corrected accuracy on a 100,000-prompt public benchmark, and a 99.9% pass rate on everyday prompts.",
+      "Adopt ChatGPT, Copilot, Claude Code and AI agents with the guardrails built in. Whiteout AI checks every prompt, file and agent action inside the tool itself: no proxy, no rerouted traffic, no blanket bans. 54 policies across 8 domains, 96.8% corrected accuracy on a 100,000-prompt public benchmark.",
+  },
+  {
+    path: "/platform",
+    title: `How Whiteout AI Works — No Proxy, Inside Every AI Tool | ${SITE_NAME}`,
+    description:
+      "Whiteout AI checks prompts, files and agent actions inside the browser, desktop apps, IDEs, servers and your own AI apps, with a private compliance engine that never sends your data to a third-party AI. No proxy, no TLS interception.",
+  },
+  {
+    path: "/platform/agents",
+    title: `Agents & Connectors — Whiteout AI | ${SITE_NAME}`,
+    description:
+      "Let AI agents do real work with a person on the actions that matter, approved from the desktop, the phone or the console, and connect Claude, ChatGPT and Cursor to company data through one governed MCP connector.",
+  },
+  {
+    path: "/live-evidence",
+    title: `Live Evidence — Whiteout AI | ${SITE_NAME}`,
+    description:
+      "Live Evidence turns what Whiteout AI already records into plain-language compliance proof for 15 frameworks, from the EU AI Act to ISO/IEC 42001: a three-light AI Compliance Checkpoint, receipts and shareable proof.",
+  },
+  {
+    path: "/pricing",
+    title: `Whiteout AI Pricing — From $20 Per User, Less Past 200 | ${SITE_NAME}`,
+    description:
+      "Whiteout AI starts at $20 per user per month. A deployment of your own starts at $30,000 a year with 200 users and the AI Connector included. Run it shared, hosted by Groovy, or inside your own AWS account.",
+  },
+  {
+    path: "/tour",
+    title: `Product Tour — Whiteout AI | ${SITE_NAME}`,
+    description:
+      "Whiteout AI in short sequences, drawn from the shipping product: in-place redaction, approvals on the desktop and phone, Live Evidence, shadow AI discovery and the governed AI connector.",
   },
   {
     path: "/talks",
@@ -53,19 +83,18 @@ const ROUTES = [
     description:
       "Slides, sources and the 30-day checklist from Groovy Security's conference talk on shadow AI and enterprise data egress — Containerkonferansen 2026 (Trondheim) and BSides København 2026.",
   },
-  // TEMP: Maestro unpublished 2026-09-02 — excluded from docs build + sitemap; restore to relist.
-  // {
-  //   path: "/maestro",
-  //   title: `Maestro — Free Autonomous Penetration Testing | ${SITE_NAME}`,
-  //   description:
-  //     `Maestro is a free, open-core autonomous penetration testing platform — ${MAESTRO.agents} specialized AI agents driving ${MAESTRO.tools} security tools through a ${MAESTRO.tests}-test assessment matrix, across web, API, cloud, Kubernetes, identity providers and AI/LLM systems. Every exploitable finding is re-proven under a deterministic oracle.`,
-  // },
-  // {
-  //   path: "/maestro/install",
-  //   title: `Install Maestro — Free Autonomous Penetration Testing | ${SITE_NAME}`,
-  //   description:
-  //     `Install Maestro ${MAESTRO.version} free on macOS, Windows or Linux. Signed builds, no account and no licence key — it runs entirely on your machine. Source is public and auditable.`,
-  // },
+  {
+    path: "/maestro",
+    title: `Maestro — Free, Open-Core Penetration Testing | ${SITE_NAME}`,
+    description:
+      `Maestro is free, open-core autonomous penetration testing: ${MAESTRO.agents} specialized AI agents driving ${MAESTRO.tools} security tools against systems you're authorized to test, with every exploitable finding re-proven under a deterministic oracle. Apache-2.0 core, runs on your machine.`,
+  },
+  {
+    path: "/maestro/install",
+    title: `Install Maestro — Free Autonomous Penetration Testing | ${SITE_NAME}`,
+    description:
+      `Install Maestro ${MAESTRO.version} free on macOS, Windows or Linux. Signed builds, no account and no licence key — it runs entirely on your machine. Source is public and auditable.`,
+  },
   // TEMP: Skills page unpublished 2026-07-16 — excluded from docs build + sitemap; restore to relist.
   // {
   //   path: "/skills",
