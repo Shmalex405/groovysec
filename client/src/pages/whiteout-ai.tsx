@@ -21,6 +21,7 @@ import {
   shouldShowSplash,
 } from "@/components/motion";
 import { usePageMeta } from "@/lib/use-page-meta";
+import { money, useCurrency } from "@/lib/currency";
 import { useState } from "react";
 
 const JUMP_ITEMS = [
@@ -43,6 +44,7 @@ export default function WhiteoutAI() {
     "Whiteout AI: The AI Enablement Platform",
     "Govern AI use across browser, desktop, IDE, infrastructure, and cloud. A full LLM compliance engine that runs locally, with 54 policies across 8 domains, 96.8% corrected accuracy on a 100,000-prompt public benchmark, and a 99.9% pass rate on everyday prompts."
   );
+  const currency = useCurrency();
 
   // First visit each session opens on the splash; the page mounts underneath
   // the moment Enter fires so its own entrance animations play during the
@@ -144,8 +146,8 @@ export default function WhiteoutAI() {
               <Link href="/pricing" className="card-surface group mt-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-8 rounded-xl px-6 py-5 hover:border-[#1A5FB4]/40 transition-colors">
                 <p className="microlabel-muted">Pricing</p>
                 <p className="text-[#0F1B2D] text-lg">
-                  <span className="font-semibold">From $20 per user.</span>{" "}
-                  <span className="text-[#51617A]">Over 200 people? A deployment of your own starts at $30K a year.</span>
+                  <span className="font-semibold">From {money(20, currency)} per user.</span>{" "}
+                  <span className="text-[#51617A]">Over 200 people? A deployment of your own starts at {money(30000, currency, true)} a year.</span>
                 </p>
                 <span className="sm:ml-auto inline-flex items-center text-sm font-semibold text-[#1A5FB4]">
                   See pricing <ArrowRight className="w-3.5 h-3.5 ml-1 transition-transform group-hover:translate-x-0.5" />
