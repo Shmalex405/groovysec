@@ -286,6 +286,17 @@ export default function Pricing() {
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader eyebrow="Pricing" title="Where it starts" />
             <Plans />
+            <p className="mt-6 text-center">
+              <a
+                href="/Whiteout_AI_Plans_and_Deployment_Options.pdf?v=2026-12"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-[15px] font-medium text-[#1A5FB4] hover:underline underline-offset-4"
+              >
+                <FileText className="w-4 h-4" />
+                Every plan and deployment option on one page (PDF)
+              </a>
+            </p>
           </div>
         </section>
 
