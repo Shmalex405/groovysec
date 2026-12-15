@@ -36,7 +36,7 @@ Yes. **Prompt injection detected** is in the default **Security events** notific
 
 ### How long are records kept?
 
-Scans are kept **for as long as your organisation uses Whiteout**, and each is chained to the one before it with a SHA-256 hash. Use **Detectors → Verify now** to check the chain.
+Scans are kept **for as long as your organisation uses Whiteout**, and each is chained to the one before it with a SHA-256 or SHA-384 hash. Use **Detectors → Verify now** to check the chain.
 
 ### Can I set different actions for different teams or surfaces?
 

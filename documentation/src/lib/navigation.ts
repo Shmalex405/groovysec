@@ -186,6 +186,7 @@ export const navigation: NavSection[] = [
       { title: 'Elasticsearch', href: '/admin-guides/soc-destinations/elasticsearch' },
       { title: 'IBM QRadar', href: '/admin-guides/soc-destinations/ibm-qradar' },
       { title: 'AWS S3', href: '/admin-guides/soc-destinations/aws-s3' },
+      { title: 'Admin Audit Hash Chain', href: '/admin-guides/soc-destinations/admin-audit-integrity' },
     ],
   },
   {
