@@ -42,7 +42,7 @@ npm run check            # Run TypeScript compiler
 | `/platform/agents` | Agents & connectors (approvals on desktop, phone, console; MCP connector) | `client/src/pages/platform-agents.tsx` |
 | `/live-evidence` | Live Evidence (checkpoint, clickable explorer, receipts, frameworks) | `client/src/pages/live-evidence.tsx` |
 | `/tour` | Product tour: looping product sequences (`?only=<id>`, `?step=N`) | `client/src/pages/tour.tsx` |
-| `/pricing` | Pricing: starting points only, the same product at every size, deployment options (figures from the Plans & Deployment Options one-pager) | `client/src/pages/pricing.tsx` |
+| `/pricing` | Pricing: starting points only, the same product at every size, deployment options (figures from the Plans & Deployment Options one-pager, served as `/Whiteout_AI_Plans_and_Deployment_Options.pdf` and `_EUR.pdf`). Prices show in $ or € at the same figures (`client/src/lib/currency.tsx`: euros for European time zones, a $ / € switch, `?currency=eur` for links). Never call the engine "self-hosted" for every plan: Groovy hosts it on shared plans; say it's our own Whiteout AI engine, and no third-party AI judges the data | `client/src/pages/pricing.tsx` |
 | `/maestro`, `/maestro/install` | Maestro: free, open-core pentesting (relisted 2026-12-15) | `client/src/pages/maestro.tsx`, `client/src/pages/maestro/install.tsx` |
 | ~~`/maestro`~~ | Maestro product — **unpublished 2026-09-02** | `client/src/pages/maestro.tsx` |
 | `/about` | About / Founders | `client/src/pages/about.tsx` |

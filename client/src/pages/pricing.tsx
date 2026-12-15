@@ -7,6 +7,8 @@
 // Customer-held data on shared plans: docs/feature-specs/shared-tier-customer-held-data.md
 // (its wording rules: a security feature, no absolutes, the customer's AWS cost
 // isn't part of the pitch).
+// Dollars or euros at the same figures (billing sells both; see lib/currency):
+// euros by default for European visitors, a $ / € switch above the plans.
 import type { ReactNode } from "react";
 import { Link } from "wouter";
 import { ArrowRight, BadgeCheck, Check, Cloud, Cpu, Database, FileText, KeyRound, Server, Users, WifiOff } from "lucide-react";
@@ -16,6 +18,7 @@ import { AuroraBackground } from "@/components/ui/aurora-background";
 import { GradientButton } from "@/components/ui/gradient-button";
 import { PageTransition, ScrollReveal } from "@/components/motion";
 import { usePageMeta } from "@/lib/use-page-meta";
+import { CurrencySwitch, money, useCurrency } from "@/lib/currency";
 import { PageHero } from "@/components/site/page-hero";
 import { CtaBand, SectionHeader } from "@/components/site/sections";
 import type { TimelineItem } from "@/components/ui/radial-orbital-timeline";
@@ -31,7 +34,9 @@ const ORBIT: TimelineItem[] = [
 // The one-pager's "On every plan" rows.
 const EVERY_PLAN = [
   "A database and encryption key for your company alone",
-  "A self-hosted checking engine, never a third-party AI service",
+  // Not "self-hosted": on shared plans Groovy hosts the engine. The point is
+  // that it's ours, and no third-party AI does the compliance checking.
+  "Checked by our own Whiteout AI engine. Nothing goes to a third-party AI to be judged",
   "All 54 expert-written policies across 8 kinds of sensitive data",
   "Prompts and files checked before they reach 40+ AI tools",
   "Browser, Mac and Windows desktop apps, and coding tools",
@@ -45,6 +50,7 @@ function Note({ children }: { children: ReactNode }) {
 
 /** Where pricing starts: two columns, nothing else. */
 function Plans() {
+  const c = useCurrency();
   const col = (label: string, price: string, unit: string, lines: string[]) => (
     <div className="p-8 lg:p-10">
       <p className="microlabel-muted">{label}</p>
@@ -67,12 +73,12 @@ function Plans() {
   return (
     <ScrollReveal>
       <div className="card-surface rounded-2xl grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#0F1B2D]/10">
-        {col("Shared plans", "$20", "per user, per month", [
+        {col("Shared plans", money(20, c), "per user, per month", [
           "Standard, or Plus with the AI Connector",
           "From five people, monthly, no setup fee",
           "Your data hosted by us, or in your own AWS account",
         ])}
-        {col("A deployment of your own", "$30,000", "per year, 200 users included", [
+        {col("A deployment of your own", money(30000, c), "per year, 200 users included", [
           "Groovy-Hosted, or Client-Hosted in your AWS account",
           "The AI Connector included",
           "Over 1,000 people: enterprise pricing, by private quote",
@@ -108,11 +114,15 @@ const WHERE: { label: string; cells: string[] }[] = [
   { label: "Checking engine and servers", cells: ["Shared, run by Groovy", "Yours alone, run by Groovy", "Yours alone, in your AWS account"] },
   { label: "Your database and key", cells: ["Yours alone, hosted by Groovy or in your AWS account", "Yours alone, hosted by Groovy", "In your AWS account"] },
   { label: "Who runs it", cells: ["Groovy", "Groovy", "Your team"] },
-  { label: "Starts at", cells: ["$20 per user, per month", "$30,000 per year", "$30,000 per year"] },
 ];
 
 /** Where it runs and who holds the data: one clean table, Client-Hosted marked. */
 function WhereItRuns() {
+  const c = useCurrency();
+  const rows = [
+    ...WHERE,
+    { label: "Starts at", cells: [`${money(20, c)} per user, per month`, `${money(30000, c)} per year`, `${money(30000, c)} per year`] },
+  ];
   const head = ["Shared", "Groovy-Hosted", "Client-Hosted"];
   const hi = 2;
   return (
@@ -131,8 +141,8 @@ function WhereItRuns() {
             </tr>
           </thead>
           <tbody>
-            {WHERE.map((r, ri) => (
-              <tr key={r.label} className={ri < WHERE.length - 1 ? "border-b border-[#0F1B2D]/10" : ""}>
+            {rows.map((r, ri) => (
+              <tr key={r.label} className={ri < rows.length - 1 ? "border-b border-[#0F1B2D]/10" : ""}>
                 <th scope="row" className="p-5 lg:px-7 text-[13px] font-semibold uppercase tracking-[0.1em] text-[#6E7B8C] align-top">{r.label}</th>
                 {r.cells.map((c, i) => (
                   <td key={i} className={`p-5 lg:px-7 text-[15.5px] text-[#0F1B2D] leading-snug align-top ${i === hi ? "bg-[#1A5FB4]/[0.06] font-medium" : ""}`}>{c}</td>
@@ -253,6 +263,7 @@ export default function Pricing() {
     "Whiteout AI Pricing — From $20 Per User, Less Past 200",
     "Whiteout AI starts at $20 per user per month. A deployment of your own starts at $30,000 a year with 200 users and the AI Connector included. Run it shared, hosted by Groovy, or inside your own AWS account.",
   );
+  const c = useCurrency();
   return (
     <PageTransition>
       <AuroraBackground variant="bluegreen" className="min-h-screen">
@@ -261,14 +272,14 @@ export default function Pricing() {
           badge="Pricing"
           title={
             <>
-              Start at $20.
+              Start at {money(20, c)}.
               <span className="block">Grow Past 200.</span>
               <span className="block">
                 <span className="text-[#1A5FB4]">Pay Less Per Person.</span>
               </span>
             </>
           }
-          lead="Five people or five thousand, every plan gets the same engine, all 54 expert-written policies and a database and key of your own. Past 200 people, a deployment of your own starts at $30,000 a year."
+          lead={`Five people or five thousand, every plan gets the same engine, all 54 expert-written policies and a database and key of your own. Past 200 people, a deployment of your own starts at ${money(30000, c)} a year.`}
           actions={
             <>
               <Link href="/demo">
@@ -285,10 +296,13 @@ export default function Pricing() {
         <section className="py-16">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader eyebrow="Pricing" title="Where it starts" />
+            <div className="-mt-4 mb-6 flex justify-center">
+              <CurrencySwitch />
+            </div>
             <Plans />
             <p className="mt-6 text-center">
               <a
-                href="/Whiteout_AI_Plans_and_Deployment_Options.pdf?v=2026-12"
+                href={`/Whiteout_AI_Plans_and_Deployment_Options${c === "eur" ? "_EUR" : ""}.pdf?v=2026-12-15`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-[15px] font-medium text-[#1A5FB4] hover:underline underline-offset-4"
@@ -324,7 +338,7 @@ export default function Pricing() {
             </div>
           </div>
           <p id="pricing-note" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 text-[13px] text-[#6E7B8C] scroll-mt-24">
-            * Prices shown are indicative and mark where plans start. Your price is confirmed in your order form, and depends on your deployment, region and how your teams use it. Prices in USD, excluding tax. Shared plans have a 5-user minimum and no setup fee. A deployment of your own is annual and starts with 200 users included; over 1,000 users, pricing is a private quote. Support and onboarding are quoted separately. AWS bills anything in your own AWS account to you.
+            * Prices shown are indicative and mark where plans start. Your price is confirmed in your order form, and depends on your deployment, region and how your teams use it. Prices are in US dollars or euros, your choice, and exclude tax and VAT. Shared plans have a 5-user minimum and no setup fee. A deployment of your own is annual and starts with 200 users included; over 1,000 users, pricing is a private quote. Support and onboarding are quoted separately. AWS bills anything in your own AWS account to you.
           </p>
         </section>
 
