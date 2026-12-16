@@ -92,7 +92,7 @@ The newest scans come first. Click **Load older** at the bottom for more. Click 
 
 ### Export
 
-**Export** offers **CSV (spreadsheet)** or **JSON Lines (SIEM)**. The export uses the filters you've set and contains, per scan: sequence number, time, surface, app and gateway IDs, user email, result, action, highest score, tier, categories, detection and suppressed counts, detector version, whether the classifier was used, latency, request reference, the SHA-256 of each part, and the chain hashes (`prev_hash`, `row_hash`). Exports contain no scanned text and no excerpts. Each export is recorded in the admin Audit Log.
+**Export** offers **CSV (spreadsheet)** or **JSON Lines (SIEM)**. The export uses the filters you've set and contains, per scan: sequence number, time, surface, app and gateway IDs, user email, result, action, highest score, tier, categories, detection and suppressed counts, detector version, whether the classifier was used, latency, request reference, the SHA-256 of each part, and the chain hashes (`prev_hash`, `row_hash`: 64 lower-case hex characters for a SHA-256 hash, or 64 base64url characters for a SHA-384 one; the chain may switch between them at any scan). Exports contain no scanned text and no excerpts. Each export is recorded in the admin Audit Log.
 
 ## Scan drawer
 
@@ -148,7 +148,7 @@ The **Detectors** tab explains how the detector works and lists its rules.
 
 ### Verify the chain
 
-Every scan is chained to the one before it with a SHA-256 hash, so editing, removing or reordering any record breaks the chain. **Verify now** checks every record and reports one of:
+Every scan is chained to the one before it with a SHA-256 or SHA-384 hash, so editing, removing or reordering any record breaks the chain. **Verify now** checks every record and reports one of:
 
 - **Chain intact — N records verified (time).**
 - **Chain broken at record #N: reason. N records before it verified.**

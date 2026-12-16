@@ -337,6 +337,9 @@
     <loc>https://groovysec.com/docs/admin-guides/security/service-status</loc>
   </url>
   <url>
+    <loc>https://groovysec.com/docs/admin-guides/soc-destinations/admin-audit-integrity</loc>
+  </url>
+  <url>
     <loc>https://groovysec.com/docs/admin-guides/soc-destinations/aws-s3</loc>
   </url>
   <url>

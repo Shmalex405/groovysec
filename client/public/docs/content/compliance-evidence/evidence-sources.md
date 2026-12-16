@@ -238,7 +238,7 @@ Verifies the hash chain over infrastructure-agent and SDK activity, reporting re
 - **Not deployed:** no infrastructure-agent or SDK activity is hash-chained.
 
 **Tamper-evident admin audit log**
-Verifies the hash chain over your admin audit log. Every admin change is chained per organization (SHA-256 over the record and the previous record's hash), and the evidence reports records checked and, if broken, where. The chain is re-verified every 6 hours, and a break raises a Notification Center alert. Admin audit records also stream to your enabled SIEM destinations with their chain hashes, an off-platform copy to check against.
+Verifies the hash chain over your admin audit log. Every admin change is chained per organization (a hash over the record and the previous record's hash: SHA-256 or SHA-384, as each record's `hash_version` says), and the evidence reports records checked and, if broken, where. The chain is re-verified every 6 hours, and a break raises a Notification Center alert. Admin audit records also stream to your enabled SIEM destinations with their chain hashes, an off-platform copy to check against: see [Admin audit events in your SIEM](./soc-destinations/admin-audit-integrity.md).
 
 - **Present:** the chain verified.
 - **Partial:** a break was detected.
